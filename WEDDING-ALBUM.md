@@ -16,4 +16,12 @@ Use the lab’s final template for bleed, trim and the center fold. A passing pi
 
 ## If the couple sent only chat copies
 
-We make [LensLift](https://lenslift.comet-mink-8698.chatgpt.site/demo?utm_source=github&utm_campaign=wedding). Try the included wedding example without a client file. Approve WA_042.jpg, click Export album, then Export confirmed matches only. The ZIP should include DSC_1842.jpg and skip the other three previews. The trial accepts 10 picks per run. The offline download costs $9 once. Print Fit is free and works independently.
+[Try the wedding match with an AI sample](https://lenslift.comet-mink-8698.chatgpt.site/demo?start=wedding&utm_source=github&utm_campaign=wedding). You can do the whole check without a client file.
+
+1. Compare the petals and expressions in `WA_042.jpg` and `DSC_1842.jpg`. Click either photo to zoom.
+2. Click **Use larger**, then **Export confirmed JPEG** and **Download ZIP**.
+3. Unzip the file. Expect only `Confirmed/DSC_1842.jpg`, 1536 × 1024 pixels. Try that image in Print Fit for a 4 × 6 print. At 256 PPI it falls short of a 300 PPI target, even though it is a larger file.
+
+[Try up to 10 of your own picks](https://lenslift.comet-mink-8698.chatgpt.site/demo?start=files&utm_source=github&utm_campaign=wedding) in desktop Chrome or Edge. Select the saved chat pictures in A and your larger JPEG exports in B. If your source is RAW, first export matching JPEGs with the camera filenames.
+
+We make LensLift. The trial processes photos locally for free. The offline download with larger batches costs $9 once. Print Fit is free and works independently.
