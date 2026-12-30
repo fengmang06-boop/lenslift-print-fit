@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Print Fit · Check photo sizes locally</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f6f4;margin:8vh auto;width:min(94%,860px);color:#133932;font:17px/1.6 system-ui}main{background:white;padding:clamp(15px,4vw,42px);border-radius:22px}h1{margin:0;line-height:1.1;letter-spacing:-.04em}a{color:#126452}fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:16px}input,select{display:block;max-width:100%;font:inherit;padding:10px;background:#edf6f1;border:1px solid #a9beb7;border-radius:8px}#list{overflow:auto}table{width:100%;font-size:.95rem;border-collapse:collapse}td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #cddbd3;overflow-wrap:anywhere}small{display:block;margin:20px 0}footer{margin:16px 6px}
+</style></head><body><main><h1>Will these photos fit the print?</h1>
+<p>Check a batch before sending it to the lab. Photos stay on your device.</p>
+<fieldset><label>Print size (inches)<select id="format"><option>4x6</option><option>5x7</option><option>8x10</option><option>8x12</option><option>12x12</option><option>11x14</option><option>16x20</option></select></label>
+<label>Target PPI<select id="goal"><option>300</option><option>240</option><option>200</option><option>150</option></select></label>
+<label>Photos<input id="files" type="file" accept="image/png,image/jpeg,image/avif,image/webp" multiple></label></fieldset>
+<p role="status" id="count">Select photos to see the effective pixels per inch.</p>
+<div id="list"><table><thead><tr><th>File</th><th>Pixels</th><th>PPI</th><th>Area cropped</th><th>Target</th></tr></thead><tbody></tbody></table></div>
+<small>Assumes automatic orientation and a borderless crop to fill the paper. PPI is rounded down. This checks dimensions only. It cannot tell if a picture is sharp or if the crop cuts off a face.</small></main>
+<footer>Need a bigger file for a favorite? Our <a href="https://lenslift.comet-mink-8698.chatgpt.site/demo?utm_source=github">LensLift demo</a> looks for larger versions on your own drive. Ten picks free, full version US$9.</footer>
+<script src="print-fit.js"></script><script>
+const q=s=>document.querySelector(s)
+let rows=[],version=0
+function render(){
+ const table=q('tbody')
+ table.replaceChildren()
+ const inches=q('#format').value.split('x').map(Number)
+ let low=0,bad=0
+ for(const [name,w,h] of rows){
+  const fit=w?printFit(w,h,...inches,+q('#goal').value):null
+  if(!fit)bad++
+  else if(!fit.meetsTarget)low++
+  const tr=table.insertRow()
+  const cells=fit?[name,w+'×'+h,Math.floor(fit.ppi),Math.round(fit.cropFraction*100)+'%',fit.meetsTarget?'Meets':'Below']:[name,'—','—','—','Unreadable']
+  for(const v of cells)tr.insertCell().textContent=v
+ }
+ q('#count').textContent=rows.length+' files · '+low+' below target · '+bad+' unreadable'
+}
+q('#format').onchange=q('#goal').onchange=render
+q('#files').onchange=async e=>{
+ const files=[...e.target.files],current=++version
+ rows=[];render()
+ for(const file of files){
+  q('#count').textContent='Reading '+(rows.length+1)+' / '+files.length
+  let item=[file.name]
+  try{const im=await createImageBitmap(file);item.push(im.width,im.height);im.close()}catch{}
+  if(current!==version)return
+  rows.push(item)
+ }
+ render()
+}
+</script></body></html>
