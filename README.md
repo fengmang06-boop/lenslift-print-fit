@@ -1,5 +1,7 @@
 # Print Fit
 
+[Wedding album checklist](WEDDING-ALBUM.md) · Check single pages and full spreads, including 10 × 20 and 12 × 24 inches.
+
 Check which small photos need larger copies before you print a family album. This standalone utility reads image dimensions in the browser. No dependencies, uploads, accounts or API keys.
 
 Download the repository ZIP and extract it. Keep `index.html` and `print-fit.js` together. Open `index.html` in a current desktop Chrome or Edge browser, choose a print size, set your preferred pixels per inch, and select photos. You can change the target or print size without re-reading the pictures.
@@ -18,7 +20,7 @@ The 300 PPI default is adjustable. For a specific job, use your lab’s recommen
 
 ## Developer use
 
-Run `node test.cjs` for the ten calculation checks. Or use the pure function in Node.
+Run `node test.cjs` for the calculation checks. Or use the pure function in Node.
 
 ```js
 const printFit = require('./print-fit.js')
