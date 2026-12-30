@@ -16,6 +16,8 @@ Use the lab’s final template for bleed, trim and the center fold. A passing pi
 
 ## If the couple sent only chat copies
 
+[Practice with a missing frame](burst-practice/README.md) before you use a real gallery. Two images can both pass a 300 PPI check while only one captures the moment the couple selected.
+
 Check one known photo before you commit the full set. A screenshot with phone controls or a different crop can give a misleading result. If you are down to two similar frames, ask the couple to pick between numbered proofs in their private gallery. [Copy a message for the couple](https://lenslift.comet-mink-8698.chatgpt.site/whatsapp-wedding-picks?utm_source=github&utm_campaign=album_check) for a missing number, an uncertain frame or a count check.
 
 [Try the wedding match with an AI sample](https://lenslift.comet-mink-8698.chatgpt.site/demo?start=wedding&utm_source=github&utm_campaign=wedding). You can do the whole check without a client file.

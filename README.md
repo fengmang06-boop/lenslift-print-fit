@@ -2,6 +2,8 @@
 
 [Wedding album checklist](WEDDING-ALBUM.md) · Check single pages and full spreads, including 10 × 20 and 12 × 24 inches.
 
+[Which wedding frame goes to print?](burst-practice/README.md) Compare a compressed pick with two nearly identical JPEGs. Try once with the correct shot missing. Includes three synthetic files and an answer key.
+
 If a couple sends renamed images instead of a favorites list, first identify the full-size files. Our [WhatsApp wedding picks guide](https://lenslift.comet-mink-8698.chatgpt.site/whatsapp-wedding-picks?utm_source=github&utm_campaign=print_fit) covers chat photos, screenshots and filenames. It includes three messages you can adapt before printing. The guide is free. Our optional LensLift matcher handles 10 picks per run for free and costs $9 for the full offline edition.
 
 Check which small photos need larger copies before you print a family album. This standalone utility reads image dimensions in the browser. No dependencies, uploads, accounts or API keys.
