@@ -2,6 +2,8 @@
 
 [Wedding album checklist](WEDDING-ALBUM.md) · Check single pages and full spreads, including 10 × 20 and 12 × 24 inches.
 
+If a couple sends renamed images instead of a favorites list, first identify the full-size files. Our [WhatsApp wedding picks guide](https://lenslift.comet-mink-8698.chatgpt.site/whatsapp-wedding-picks?utm_source=github&utm_campaign=print_fit) covers chat photos, screenshots and filenames. It includes three messages you can adapt before printing. The guide is free. Our optional LensLift matcher handles 10 picks per run for free and costs $9 for the full offline edition.
+
 Check which small photos need larger copies before you print a family album. This standalone utility reads image dimensions in the browser. No dependencies, uploads, accounts or API keys.
 
 Download the repository ZIP and extract it. Keep `index.html` and `print-fit.js` together. Open `index.html` in a current desktop Chrome or Edge browser, choose a print size, set your preferred pixels per inch, and select photos. You can change the target or print size without re-reading the pictures.
