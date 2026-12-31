@@ -13,29 +13,58 @@
 <p role="status" id="count">Select photos to see the effective pixels per inch.</p>
 <div id="list"><table><thead><tr><th>File</th><th>Pixels</th><th>PPI</th><th>Area cropped</th><th>Target</th></tr></thead><tbody></tbody></table></div>
 <small>Assumes automatic orientation and a borderless crop to fill the paper. PPI is rounded down. This checks dimensions only. It cannot tell if a picture is sharp or if the crop cuts off a face.</small></main>
-<footer>Need a bigger file for a favorite? Our <a href="https://lenslift.comet-mink-8698.chatgpt.site/demo?utm_source=github">LensLift demo</a> looks for larger versions on your own drive. Ten picks free, full version US$9.</footer>
+<section id="hold" hidden>
+<h2>Check these before printing</h2>
+<p id="reason"></p>
+<label>Review list, one entry per affected file<textarea id="report" rows="5" readonly spellcheck="false" style="width:100%;padding:10px;font-size:16px"></textarea></label>
+<small>Check names against the correct shoot. A repeated name can refer to different cameras. Keep this list private. Changing the print size recalculates it.</small>
+</section>
+<footer>Wedding album on your desk? <a href="https://lenslift.comet-mink-8698.chatgpt.site/?utm_source=github&amp;utm_campaign=print_fit#studio">Test one known selection</a> with our LensLift tool, or <a href="https://lenslift.comet-mink-8698.chatgpt.site/compare-wedding-album-favorites?utm_source=github&amp;utm_campaign=print_fit">compare two favorites lists</a>. Nothing is sent automatically. Ten picks per export free. Larger offline batches cost US$9.</footer>
 <script src="print-fit.js"></script><script>
 const q=s=>document.querySelector(s)
-let rows=[],version=0
+let rows=[],version=0,reading=false
 function render(){
  const table=q('tbody')
  table.replaceChildren()
+ q('#hold').hidden=true
+ q('#report').value=''
+ q('#reason').textContent=''
+ if(reading)return
  const inches=q('#format').value.split('x').map(Number)
  let low=0,bad=0
+ const key=s=>s.trim().normalize('NFC').toUpperCase().normalize('NFC')
+ const counts=new Map(),held=[]
+ for(const [name] of rows)counts.set(key(name),(counts.get(key(name))||0)+1)
  for(const [name,w,h] of rows){
   const fit=w?printFit(w,h,...inches,+q('#goal').value):null
   if(!fit)bad++
   else if(!fit.meetsTarget)low++
   const tr=table.insertRow()
   const cells=fit?[name,w+'×'+h,Math.floor(fit.ppi),Math.round(fit.cropFraction*100)+'%',fit.meetsTarget?'Meets':'Below']:[name,'—','—','—','Unreadable']
+  const issues=[]
+  if(!fit)issues.push('Unreadable')
+  else if(!fit.meetsTarget)issues.push('Below target')
+  if(counts.get(key(name))>1)issues.push('Repeated name')
+  const display=name.replace(/[\p{Cc}\p{Cf}\u2028\u2029]/gu,'�')
+  if(display!==name||!name.trim())issues.push('Check name')
+  cells[0]=display
+  if(issues.length){
+   cells[4]=issues.join(' · ')
+   held.push('#'+table.rows.length+'  '+display+'  —  '+issues.join(' · '))
+  }
   for(const v of cells)tr.insertCell().textContent=v
+ }
+ if(held.length){
+  q('#reason').textContent=held.length+' of '+rows.length+' to review at '+inches.join(' × ')+' in, '+q('#goal').value+' PPI. Row numbers follow the table above.'
+  q('#report').value=held.join('\n')
+  q('#hold').hidden=false
  }
  q('#count').textContent=rows.length+' files · '+low+' below target · '+bad+' unreadable'
 }
 q('#format').onchange=q('#goal').onchange=render
 q('#files').onchange=async e=>{
  const files=[...e.target.files],current=++version
- rows=[];render()
+ rows=[];reading=true;render()
  for(const file of files){
   q('#count').textContent='Reading '+(rows.length+1)+' / '+files.length
   let item=[file.name]
@@ -43,6 +72,6 @@ q('#files').onchange=async e=>{
   if(current!==version)return
   rows.push(item)
  }
- render()
+ reading=false;render()
 }
 </script></body></html>

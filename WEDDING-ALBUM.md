@@ -2,6 +2,20 @@
 
 The couple sent back renamed, compressed photos. Save those picks in a separate folder. Keep the gallery exports on hand. Never overwrite either folder.
 
+## A rehearsal with an answer you know
+
+Use one completed job and note the approved frame privately before opening a tool. Start with a separate copy of a small subset. Keep client photos and names out of issues, email and public feedback.
+
+| What you received | First check | Stop if |
+| --- | --- | --- |
+| Two lists of favorites | A has 0041 and 0042, B has 0042 and 0043. With full JPEG names, expect one shared pick and three distinct names. | The two lists refer to different galleries or revisions. |
+| A list of filenames | Include IMG_101.jpg but omit IMG_1.jpg when requesting IMG_1.jpg. | An export is offered for the missing name. |
+| A chat photo | Omit the true frame, then restore it. Compare expressions and small moving details. | A different frame would be exported without your approval. |
+
+We make LensLift. [Try one job and report the outcome voluntarily](https://lenslift.comet-mink-8698.chatgpt.site/?utm_source=github&utm_campaign=album_check#studio). Return to the same tab for the fixed-choice feedback. Never send client files. If you only have frame numbers, ask for the gallery name and full filenames first.
+
+## Check the print
+
 1. Ask for gallery favorites or frame numbers if available. For chat copies, compare against the same edits and crop. If filenames are gone, use distinctive details like a hand on a shoulder or the position of confetti. Check eyes at full size on adjacent frames.
 2. Collect approved full-size files separately. Account for repeated picks and keep a list of missing ones. A missing image is easier to spot now than a low-resolution preview on a printed spread.
 3. In Print Fit, check the actual area the photo fills. A full-width photo spanning two 10-inch square pages needs a 10 × 20 inch check. A photo occupying only part of the layout needs its own dimensions.
