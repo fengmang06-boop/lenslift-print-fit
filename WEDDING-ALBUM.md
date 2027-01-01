@@ -1,6 +1,23 @@
 # A wedding album check before you send files to the lab
 
-The couple sent back renamed, compressed photos. Save those picks in a separate folder. Keep the gallery exports on hand. Never overwrite either folder.
+If the couple sent filenames, start with the sample below. For renamed chat photos, [practice spotting a missing frame](burst-practice/README.md). Keep the picks and the gallery exports in separate folders.
+
+## From a blocked list to a checked ZIP
+
+We make LensLift. [Open the free filename checker](https://lenslift.comet-mink-8698.chatgpt.site/demo?start=names&utm_source=github&utm_campaign=album_check) in desktop Chrome or Edge. Choose **Try a sample**. You can finish this exercise without client files.
+
+| Requested file | Expected result | What to check on a real job |
+| --- | --- | --- |
+| `IMG_1.jpg` | Missing | `IMG_101.jpg` is a different name. Locate the requested export or confirm the filename with the couple. |
+| `DSC_0042.jpg` | Multiple files | Both A and B contain this name. Compare the edits and select only the approved folder. |
+| `Portrait.jpg` | Unique name | Verify the shoot and edit before saving. |
+
+**Export should be blocked.** For this exercise only, imagine the couple approved a single portrait. On a real job, keep every unresolved request on your checklist.
+
+1. Replace the sample list with just `Portrait.jpg` and click **Check list**.
+2. Verify the path `Sample/A/Portrait.jpg`. Tick **I checked the shoot and export version**, then click **Save ZIP**.
+3. Unzip the sample. Expect exactly one file, `Picks/Portrait.jpg`. Keep the sample away from the lab order.
+4. Click **Clear**. For a real check, choose the final JPEG folder and paste up to 10 complete filenames, one per line, preserving case. Compare the extracted photos against the approved list before printing.
 
 ## A rehearsal with an answer you know
 
@@ -12,7 +29,7 @@ Use one completed job and note the approved frame privately before opening a too
 | A list of filenames | Include IMG_101.jpg but omit IMG_1.jpg when requesting IMG_1.jpg. | An export is offered for the missing name. |
 | A chat photo | Omit the true frame, then restore it. Compare expressions and small moving details. | A different frame would be exported without your approval. |
 
-We make LensLift. [Try one job and report the outcome voluntarily](https://lenslift.comet-mink-8698.chatgpt.site/?utm_source=github&utm_campaign=album_check#studio). Return to the same tab for the fixed-choice feedback. Never send client files. If you only have frame numbers, ask for the gallery name and full filenames first.
+[Try one completed job and optionally report the outcome](https://lenslift.comet-mink-8698.chatgpt.site/?utm_source=github&utm_campaign=album_check#studio). Choose the filename task there, then return to that tab for feedback. Skip feedback if you only ran the sample. Never send client files. If you only have frame numbers, ask for the gallery name and full filenames first.
 
 ## Check the print
 
